@@ -3,7 +3,7 @@ context:
   version: "1.7.0"
 
 package:
-  name: ${{ name|lower }}
+  name: opensearch-protobufs
   version: ${{ version }}
 
 # Upstream issue tracking adding source distribution:
@@ -19,12 +19,12 @@ source:
 build:
   noarch: python
   number: 0
-  script: python -m pip install opensearch_protobufs-${{ version }}-py3-none-any.whl
+  script: ${{ PYTHON }} -m installer --prefix=${{ PREFIX }} opensearch_protobufs-${{ version }}-py3-none-any.whl
 
 requirements:
   host:
     - python ${{ python_min }}.*
-    - pip
+    - python-installer
   run:
     - python >=${{ python_min }}
     - grpcio >=1.70.0
@@ -32,7 +32,9 @@ requirements:
 
 tests:
   - python:
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
       imports:
         - opensearch.protobufs.schemas
         - opensearch.protobufs.services
